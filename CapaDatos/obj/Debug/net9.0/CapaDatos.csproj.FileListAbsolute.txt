@@ -1,0 +1,15 @@
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\bin\Debug\net9.0\CapaDatos.deps.json
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\bin\Debug\net9.0\CapaDatos.dll
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\bin\Debug\net9.0\CapaDatos.pdb
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.AssemblyInfoInputs.cache
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.AssemblyInfo.cs
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.csproj.CoreCompileInputs.cache
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.sourcelink.json
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.dll
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\refint\CapaDatos.dll
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.pdb
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\ref\CapaDatos.dll
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\bin\Debug\net9.0\CapaDatos.runtimeconfig.json
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.genruntimeconfig.cache
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDatos\obj\Debug\net9.0\CapaDatos.csproj.AssemblyReference.cache

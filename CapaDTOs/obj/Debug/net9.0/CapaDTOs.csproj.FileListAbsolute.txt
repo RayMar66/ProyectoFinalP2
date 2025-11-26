@@ -1,0 +1,12 @@
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\bin\Debug\net9.0\CapaDTOs.deps.json
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\bin\Debug\net9.0\CapaDTOs.dll
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\bin\Debug\net9.0\CapaDTOs.pdb
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\CapaDTOs.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\CapaDTOs.AssemblyInfoInputs.cache
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\CapaDTOs.AssemblyInfo.cs
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\CapaDTOs.csproj.CoreCompileInputs.cache
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\CapaDTOs.sourcelink.json
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\CapaDTOs.dll
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\refint\CapaDTOs.dll
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\CapaDTOs.pdb
+C:\Users\HOME\Desktop\ProyectoFinal\CapaDTOs\obj\Debug\net9.0\ref\CapaDTOs.dll

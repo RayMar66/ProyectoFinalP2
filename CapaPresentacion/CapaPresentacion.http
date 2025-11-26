@@ -1,0 +1,6 @@
+@CapaPresentacion_HostAddress = http://localhost:5050
+
+GET {{CapaPresentacion_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

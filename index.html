@@ -1,0 +1,439 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sistema de Encuestas</title>
+        <link rel="stylesheet" href="Design.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    </head>
+    <body>
+        <div class="main-container" id="app">
+            <!-- Contenedor de login/registro -->
+            <div id="auth-container" class="auth-container">
+                <div class="container" id="container">
+                    <!-- Registro -->
+                    <div class="form-container sign-up">
+                        <form id="registro-form">
+                            <h1>Crea tu cuenta</h1>
+                            <span>Regístrate con tu E-mail</span>
+                            <input type="text" id="reg-nombre" placeholder="Nombre" required>
+                            <input type="email" id="reg-correo" placeholder="E-mail" required>
+                            <input type="password" id="reg-clave" placeholder="Contraseña" required>
+                            <select id="reg-rol">
+                                <option value="Usuario">Usuario</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                            <button type="submit">Registrarse</button>
+                        </form>
+                    </div>
+
+                    <!-- Login -->
+                    <div class="form-container sign-in">
+                        <form id="login-form">
+                            <h1>Inicia sesión</h1>
+                            <span>Inicia sesión con correo y contraseña</span>
+                            <input type="email" id="log-correo" placeholder="E-mail" required>
+                            <input type="password" id="log-clave" placeholder="Contraseña" required>
+                            <a href="#" id="recuperar-password">¿Olvidaste la contraseña?</a>
+                            <button type="submit">Iniciar sesión</button>
+                        </form>
+                    </div>
+
+                    <!-- Toggle -->
+                    <div class="toggle-container">
+                        <div class="toggle">
+                            <div class="toggle-panel toggle-left">
+                                <h1>Plataforma de Encuestas <br>y Análisis de Datos</h1>
+                                <p>¿Ya tienes una cuenta? Inicia sesión</p>
+                                <button id="login-toggle">Iniciar sesión</button>
+                            </div>
+                            <div class="toggle-panel toggle-right">
+                                <h1>Proyecto Final: Programación II</h1>
+                                <p>¿No tienes una cuenta? Regístrate ahora</p>
+                                <button id="register-toggle">Registrarse</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de administración (Oculto inicialmente) -->
+            <div id="admin-panel" class="panel-container" style="display: none;">
+                <header class="panel-header">
+                    <div class="logo">
+                        <h1>Sistema de Encuestas</h1>
+                    </div>
+                    <div class="user-info">
+                        <span id="user-name">Usuario</span>
+                        <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+                    </div>
+                </header>
+
+                <nav class="panel-nav">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="encuestas-section"><i class="fas fa-poll"></i> Mis Encuestas</a></li>
+                        <li><a href="#" class="nav-link" data-section="crear-encuesta-section"><i class="fas fa-plus-circle"></i> Crear Encuesta</a></li>
+                        <li><a href="#" class="nav-link" data-section="estadisticas-section"><i class="fas fa-chart-bar"></i> Estadísticas</a></li>
+                    </ul>
+                </nav>
+
+                <main class="panel-content">
+                    <!-- Sección: Mis Encuestas -->
+                    <section id="encuestas-section" class="content-section active">
+                        <h2>Mis Encuestas</h2>
+                        <div class="search-bar">
+                            <input type="text" id="buscar-encuesta" placeholder="Buscar encuesta...">
+                            <button id="btn-buscar"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div id="lista-encuestas" class="encuestas-grid">
+                            <!-- Las tarjetas de encuestas se cargarán aquí -->
+                        </div>
+                    </section>
+
+                    <!-- Sección: Crear Encuesta -->
+                    <section id="crear-encuesta-section" class="content-section">
+                        <h2>Crear Nueva Encuesta</h2>
+                        <form id="form-encuesta" class="form-card">
+                            <div class="form-group">
+                                <label for="enc-titulo">Título de la encuesta</label>
+                                <input type="text" id="enc-titulo" placeholder="Ingresa un título descriptivo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="enc-desc">Descripción de la encuesta</label>
+                                <textarea id="enc-desc" placeholder="Describe el propósito de esta encuesta" rows="4"></textarea>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" id="enc-publica">
+                                <label for="enc-publica">Encuesta pública</label>
+                            </div>
+                            <div class="form-group">
+                                <label for="enc-expiracion">Fecha de expiración (opcional)</label>
+                                <input type="date" id="enc-expiracion">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Crear Encuesta</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Sección: Estadísticas -->
+                    <section id="estadisticas-section" class="content-section">
+                        <h2>Estadísticas de Encuestas</h2>
+                        <div class="selector-encuesta">
+                            <label for="selector-encuesta-stats">Selecciona una encuesta:</label>
+                            <select id="selector-encuesta-stats">
+                                <option value="">-- Selecciona una encuesta --</option>
+                                <!-- Opciones cargadas dinámicamente -->
+                            </select>
+                        </div>
+                        <div id="contenedor-estadisticas" class="stats-container">
+                            <div class="stats-summary">
+                                <div class="stats-card">
+                                    <h3>Total de Respuestas</h3>
+                                    <p id="total-respuestas">0</p>
+                                </div>
+                            </div>
+                            <div id="preguntas-estadisticas">
+                                <!-- Las estadísticas de preguntas se cargarán aquí -->
+                            </div>
+                            <div class="export-options">
+                                <h3>Exportar resultados</h3>
+                                <button id="exportar-pdf" class="btn-export"><i class="fas fa-file-pdf"></i> PDF</button>
+                                <button id="exportar-excel" class="btn-export"><i class="fas fa-file-excel"></i> Excel</button>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <!-- Panel de usuario normal (Oculto inicialmente) -->
+    <div id="user-panel" class="panel-container" style="display: none;">
+        <header class="panel-header">
+            <div class="logo">
+                <h1>Sistema de Encuestas</h1>
+            </div>
+            <div class="user-info">
+                <span id="user-name-normal">Usuario</span>
+                <button id="logout-btn-user"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+            </div>
+        </header>
+
+        <nav class="panel-nav">
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="encuestas-disponibles-section"><i class="fas fa-list"></i> Encuestas Disponibles</a></li>
+                <li><a href="#" class="nav-link" data-section="mis-respuestas-section"><i class="fas fa-check-circle"></i> Mis Respuestas</a></li>
+                <li><a href="#" class="nav-link" data-section="perfil-usuario-section"><i class="fas fa-user"></i> Mi Perfil</a></li>
+            </ul>
+        </nav>
+
+        <main class="panel-content">
+            <!-- Sección: Encuestas Disponibles -->
+            <section id="encuestas-disponibles-section" class="content-section active">
+                <h2>Encuestas Disponibles</h2>
+                <div class="search-bar">
+                    <input type="text" id="buscar-encuesta-user" placeholder="Buscar encuesta...">
+                    <button id="btn-buscar-user"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="filtros-encuestas">
+                    <select id="filtro-orden">
+                        <option value="reciente">Más recientes</option>
+                        <option value="antigua">Más antiguas</option>
+                        <option value="alfabetico">Alfabéticamente</option>
+                    </select>
+                </div>
+                <div id="lista-encuestas-disponibles" class="encuestas-grid">
+                    <div class="encuesta-card" data-id="123"> <!-- Aquí puedes agregar el ID -->
+                        <h3>Título de la Encuesta</h3>
+                        <p class="encuesta-desc">Descripción de la encuesta...</p>
+                        <div class="encuesta-footer">
+                            <span class="encuesta-fecha">Fecha: 21/04/2025</span>
+                            <div class="encuesta-actions">                        
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+                
+            </section>
+
+            <!-- Sección: Mis Respuestas -->
+            <section id="mis-respuestas-section" class="content-section">
+                <h2>Encuestas que has respondido</h2>
+                <div id="lista-mis-respuestas" class="encuestas-grid">
+                    <!-- Las encuestas respondidas se cargarán aquí -->
+                    <div class="encuesta-card respondida">
+                        <h3>Título de la Encuesta</h3>
+                        <p class="encuesta-desc">Descripción de la encuesta...</p>
+                        <div class="encuesta-footer">
+                            <span class="encuesta-fecha">Respondida: 21/04/2025</span>
+                            <button class="btn-ver-detalle" onclick="verDetalleRespuesta(1)">
+                                <i class="fas fa-eye"></i> Ver Detalle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="sin-respuestas" class="empty-state" style="display: none;">
+                    <i class="fas fa-clipboard-list fa-3x"></i>
+                    <h3>Aún no has respondido ninguna encuesta</h3>
+                    <p>Explora las encuestas disponibles y participa en ellas.</p>
+                </div>
+            </section>
+
+            <!-- Sección: Mi Perfil -->
+            <section id="perfil-usuario-section" class="content-section">
+                <h2>Mi Perfil</h2>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle fa-5x"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="perfil-nombre">Nombre del Usuario</h3>
+                            <p id="perfil-email">correo@ejemplo.com</p>
+                            <p><span class="badge">Usuario</span></p>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span id="total-encuestas-respondidas">0</span>
+                            <p>Encuestas respondidas</p>
+                        </div>
+                        <div class="stat-item">
+                            <span id="fecha-registro">DD/MM/AAAA</span>
+                            <p>Fecha de registro</p>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button id="cambiar-password-btn" class="btn-outline"><i class="fas fa-key"></i> Cambiar contraseña</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para cambiar contraseña -->
+    <div id="modal-cambiar-password" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Cambiar Contraseña</h2>
+            <form id="form-cambiar-password">
+                <div class="form-group">
+                    <label for="password-actual">Contraseña actual</label>
+                    <input type="password" id="password-actual" required>
+                </div>
+                <div class="form-group">
+                    <label for="password-nueva">Nueva contraseña</label>
+                    <input type="password" id="password-nueva" required>
+                </div>
+                <div class="form-group">
+                    <label for="password-confirmar">Confirmar nueva contraseña</label>
+                    <input type="password" id="password-confirmar" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar Nueva Contraseña</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+            <!-- Panel para editar encuesta (Oculto inicialmente) -->
+            <div id="editar-encuesta-panel" class="panel-container" style="display: none;">
+                <header class="panel-header">
+                    <div class="logo">
+                        <h1>Editar Encuesta</h1>
+                    </div>
+                    <div class="user-info">
+                        <button id="volver-btn-admin" class="btn-outline"><i class="fas fa-arrow-left"></i> Volver</button>
+                    </div>
+                </header>
+
+                <main class="panel-content">
+                    <section id="detalles-encuesta-section" class="content-section active">
+                        <h2 id="titulo-encuesta-editar">Título de la Encuesta</h2>
+                        <div class="encuesta-info">
+                            <p id="descripcion-encuesta-editar">Descripción de la encuesta...</p>
+                            <p><strong>Fecha de creación:</strong> <span id="fecha-creacion-encuesta"></span></p>
+                            <p><strong>Estado:</strong> <span id="estado-encuesta"></span></p>
+                        </div>
+
+                        <div class="form-card">
+                            <input type="hidden" id="id-encuesta-pregunta">
+                            <div class="form-group">
+                                <label for="input-editar-titulo">Título</label>
+                                <input type="text" id="input-editar-titulo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-editar-desc">Descripción</label>
+                                <textarea id="input-editar-desc" rows="3"></textarea>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" id="input-editar-publica">
+                                <label for="input-editar-publica">Encuesta pública</label>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-editar-expiracion">Fecha de expiración</label>
+                                <input type="date" id="input-editar-expiracion">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" onclick="guardarEdicionEncuesta()" class="btn-primary">Guardar Cambios</button>
+                            </div>
+                        </div>
+                        
+
+                        <div class="tab-container">
+                            <div class="tabs">
+                                <button class="tab-btn active" data-tab="preguntas-tab">Preguntas</button>
+                                <button class="tab-btn" data-tab="respuestas-tab">Respuestas</button>
+                            </div>
+                            
+                            <!-- Tab: Preguntas -->
+                            <div id="preguntas-tab" class="tab-content active">
+                                <div class="action-bar">
+                                    <button id="agregar-pregunta-btn" class="btn-primary"><i class="fas fa-plus"></i> Agregar Pregunta</button>
+                                </div>
+                                <div id="lista-preguntas" class="preguntas-container">
+                                    <!-- Las preguntas se cargarán aquí -->
+                                </div>
+                            </div>
+                            
+                            <!-- Tab: Respuestas -->
+                            <div id="respuestas-tab" class="tab-content">
+                                <div class="respuestas-resumen">
+                                    <h3>Resumen de Respuestas</h3>
+                                    <p><strong>Total de respuestas:</strong> <span id="total-respuestas-encuesta">0</span></p>
+                                </div>
+                                <div id="lista-respuestas" class="respuestas-container">
+                                    <!-- Las respuestas se cargarán aquí -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <!-- Vista de responder encuesta (Oculto inicialmente) -->
+            <div id="responder-encuesta-panel" class="panel-container" style="display: none;">
+                <header class="panel-header">
+                    <div class="logo">
+                        <h1>Responder Encuesta</h1>
+                    </div>
+                    <div class="user-info">
+                        <button id="volver-responder-btn" class="btn-outline"><i class="fas fa-arrow-left"></i> Volver</button>
+                        <button id="volver-admin-btn" class="btn-outline" style="display: none;"><i class="fas fa-arrow-left"></i> Volver Admin</button>
+                    </div>
+                </header>
+
+                <main class="panel-content">
+                    <section id="formulario-responder-section" style="display: none;">
+                        <h2 id="titulo-encuesta-responder"></h2>
+                        <p id="descripcion-encuesta-responder"></p>
+                        <form id="form-respuesta">
+                            <div id="preguntas-responder"></div>
+                            <button type="submit" id="btn-enviar-respuestas">Enviar respuestas</button>
+                        </form>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <!-- Modales -->
+        <div id="modal-pregunta" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Agregar Pregunta</h2>
+                <form id="form-pregunta">
+                    <input type="hidden" id="id-encuesta-pregunta">
+                    <div class="form-group">
+                        <label for="texto-pregunta">Texto de la pregunta</label>
+                        <input type="text" id="texto-pregunta" placeholder="Escribe tu pregunta" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo-pregunta">Tipo de pregunta</label>
+                        <select id="tipo-pregunta" required>
+                            <option value="Opción múltiple">Opción múltiple</option>
+                            <option value="Escala de calificación">Escala de calificación</option>
+                        </select>
+                    </div>
+                    <div id="opciones-container" class="opciones-container">
+                        <!-- Las opciones se generarán aquí -->
+                        <div class="opcion-item">
+                            <input type="text" class="opcion-texto" name="opcion1" placeholder="Opción 1" required>
+                            <button type="button" class="eliminar-opcion-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="opcion-item">
+                            <input type="text" class="opcion-texto" placeholder="Opción 2" required>
+                            <button type="button" class="eliminar-opcion-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" id="agregar-opcion-btn" class="btn-outline">+ Agregar opción</button>
+                    <div id="escala-container" class="escala-container" style="display: none;">
+                        <label>Escala del 1 al 5</label>
+                        <!-- La escala se genera automáticamente en JS -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar Pregunta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Modal para ver detalle de respuesta -->
+        <div id="modal-detalle-respuesta" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Detalle de Respuesta</h2>
+                <div class="respuesta-info">
+                    <!-- Información del usuario y la fecha -->
+                </div>
+                <div class="respuestas-detalle">
+                    <!-- Detalles de las respuestas se cargarán aquí -->
+                </div>
+            </div>
+        </div>
+        
+        <div id="toast" class="toast">
+            <span id="toast-message"></span>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="script.js"></script>
